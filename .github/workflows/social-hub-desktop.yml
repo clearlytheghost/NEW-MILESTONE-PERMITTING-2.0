@@ -1,0 +1,71 @@
+name: Social Hub desktop installers
+
+on:
+  push:
+    paths:
+      - 'social-hub-desktop/**'
+      - '.github/workflows/social-hub-desktop.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: social-hub-desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            target: mac
+          - os: windows-latest
+            target: win
+          - os: ubuntu-latest
+            target: linux
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: social-hub-desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: social-hub-desktop/package-lock.json
+      - run: npm ci
+      - run: npm run dist:${{ matrix.target }}
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: social-hub-${{ matrix.target }}
+          path: |
+            social-hub-desktop/dist/*.dmg
+            social-hub-desktop/dist/*.exe
+            social-hub-desktop/dist/*.AppImage
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: installers
+          merge-multiple: true
+      - name: Publish the installers as the "Social Hub desktop (latest)" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release delete social-hub-latest --cleanup-tag --yes || true
+          gh release create social-hub-latest installers/* \
+            --target "$GITHUB_SHA" \
+            --prerelease \
+            --title "Social Hub desktop (latest)" \
+            --notes "Installers built from $GITHUB_SHA. Mac: Social-Hub-mac.dmg. Windows: Social-Hub-Setup.exe. Linux: Social-Hub-linux.AppImage."

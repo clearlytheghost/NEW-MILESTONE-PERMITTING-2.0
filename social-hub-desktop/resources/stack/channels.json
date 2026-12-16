@@ -1,0 +1,20 @@
+[
+  { "name": "X (Twitter)", "keys": ["X_API_KEY", "X_API_SECRET"] },
+  { "name": "LinkedIn", "keys": ["LINKEDIN_CLIENT_ID", "LINKEDIN_CLIENT_SECRET"] },
+  { "name": "Facebook", "keys": ["FACEBOOK_APP_ID", "FACEBOOK_APP_SECRET"] },
+  { "name": "Instagram (standalone)", "keys": ["INSTAGRAM_APP_ID", "INSTAGRAM_APP_SECRET"] },
+  { "name": "Threads", "keys": ["THREADS_APP_ID", "THREADS_APP_SECRET"] },
+  { "name": "YouTube", "keys": ["YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET"] },
+  { "name": "TikTok", "keys": ["TIKTOK_CLIENT_ID", "TIKTOK_CLIENT_SECRET"] },
+  { "name": "Google Business Profile", "keys": ["GOOGLE_GMB_CLIENT_ID", "GOOGLE_GMB_CLIENT_SECRET"] },
+  { "name": "Pinterest", "keys": ["PINTEREST_CLIENT_ID", "PINTEREST_CLIENT_SECRET"] },
+  { "name": "Reddit", "keys": ["REDDIT_CLIENT_ID", "REDDIT_CLIENT_SECRET"] },
+  { "name": "Discord", "keys": ["DISCORD_CLIENT_ID", "DISCORD_CLIENT_SECRET", "DISCORD_BOT_TOKEN_ID"] },
+  { "name": "Slack", "keys": ["SLACK_ID", "SLACK_SECRET", "SLACK_SIGNING_SECRET"] },
+  { "name": "Telegram", "keys": ["TELEGRAM_TOKEN"] },
+  { "name": "Twitch", "keys": ["TWITCH_CLIENT_ID", "TWITCH_CLIENT_SECRET"] },
+  { "name": "Tumblr", "keys": ["TUMBLR_CLIENT_ID", "TUMBLR_CLIENT_SECRET"] },
+  { "name": "Dribbble", "keys": ["DRIBBBLE_CLIENT_ID", "DRIBBBLE_CLIENT_SECRET"] },
+  { "name": "Mastodon", "keys": ["MASTODON_URL", "MASTODON_CLIENT_ID", "MASTODON_CLIENT_SECRET"] },
+  { "name": "AI features (captions, images)", "keys": ["OPENAI_API_KEY"] }
+]

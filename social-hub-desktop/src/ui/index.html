@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'" />
+    <title>Social Hub</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <section id="setup" hidden>
+        <div class="mark" aria-hidden="true"></div>
+        <h1>Where should Postiz run?</h1>
+        <p class="lead">
+          Social Hub is your window into Postiz, the scheduler that holds every channel you connect. Pick where its
+          server lives. You can change this later from the Social Hub menu.
+        </p>
+        <div class="choices">
+          <article class="card">
+            <h2>On this computer</h2>
+            <p>
+              Free and private. Needs Docker Desktop. Posts go out only while this computer is on, and agents can reach
+              it only from this computer.
+            </p>
+            <button id="pick-local" class="primary">Run it here</button>
+          </article>
+          <article class="card">
+            <h2>On a server I host</h2>
+            <p>
+              Always on, so posts go out on time and cloud agents can reach it. Enter the address of your Postiz
+              server.
+            </p>
+            <form id="remote-form">
+              <label for="remote-url">Server address</label>
+              <input id="remote-url" type="text" placeholder="https://social.example.com" autocomplete="off" />
+              <p id="remote-error" class="error" hidden></p>
+              <button class="primary">Connect</button>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <section id="starting" hidden>
+        <div class="mark pulse" aria-hidden="true"></div>
+        <h1>Getting things ready</h1>
+        <p id="status" class="lead" role="status">Working…</p>
+        <pre id="progress-log" class="log small" aria-label="Details"></pre>
+      </section>
+
+      <section id="error" hidden>
+        <h1 id="error-title"></h1>
+        <pre id="error-detail" class="log"></pre>
+        <div class="row">
+          <button id="retry" class="primary">Try again</button>
+          <button id="get-docker" hidden>Get Docker Desktop</button>
+          <button id="to-setup">Change where Postiz runs</button>
+        </div>
+      </section>
+
+      <section id="keys" hidden>
+        <h1>Channel API keys</h1>
+        <p class="lead">
+          Each network asks for its own app keys before it lets a scheduler post for you. Paste the ones you have and
+          leave the rest empty. Channels with no keys here simply stay unavailable. When a network asks for a redirect
+          or callback address, use <code id="callback"></code> followed by the channel name, for example
+          <code>youtube</code>.
+        </p>
+        <p class="note">
+          Keys are saved on this computer only. Some networks (Facebook, Instagram, TikTok) accept only https
+          addresses, which needs a hosted server.
+        </p>
+        <form id="keys-form">
+          <div id="key-groups"></div>
+          <div class="row sticky">
+            <button class="primary">Save and restart server</button>
+            <button type="button" id="keys-cancel">Cancel</button>
+            <button type="button" id="keys-docs">Where to get each key</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="agents" hidden>
+        <h1>Connect Claude and other agents</h1>
+        <p class="lead">
+          Postiz has a built-in agent connection (MCP). Any agent you connect can see your channels, draft and
+          schedule posts, upload media and read analytics.
+        </p>
+        <ol class="steps">
+          <li>Open the Agents screen in Postiz with the button below.</li>
+          <li>Choose your agent (Claude, Claude Code, ChatGPT, Cursor and more) and copy the setup it shows.</li>
+          <li>Paste it into that agent. It uses your personal key, so treat it like a password.</li>
+        </ol>
+        <p id="agents-local" class="note" hidden>
+          Postiz is running on this computer at <code id="agents-url"></code>. Agents on this computer can connect.
+          Agents that run in the cloud cannot reach it; for those, host Postiz on a server.
+        </p>
+        <div class="row">
+          <button id="open-agents" class="primary">Open the Agents screen</button>
+          <button id="agents-back">Back to Postiz</button>
+        </div>
+      </section>
+
+      <section id="logs" hidden>
+        <h1>Server log</h1>
+        <pre id="log-text" class="log tall">Loading…</pre>
+        <div class="row">
+          <button id="logs-refresh">Refresh</button>
+          <button id="logs-back" class="primary">Back to Postiz</button>
+        </div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
