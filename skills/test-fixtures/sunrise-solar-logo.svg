@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200">
+  <g fill="none" stroke="#f59e0b" stroke-width="10" stroke-linecap="round">
+    <path d="M40 140a60 60 0 0 1 120 0"/>
+    <path d="M100 40v22M36 68l16 16M164 68l-16 16M10 140h180"/>
+  </g>
+  <text x="215" y="105" font-family="Helvetica, Arial, sans-serif" font-size="58" font-weight="800" fill="#0f2a4a">SUNRISE</text>
+  <text x="217" y="150" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="600" letter-spacing="9" fill="#f59e0b">SOLAR</text>
+</svg>
