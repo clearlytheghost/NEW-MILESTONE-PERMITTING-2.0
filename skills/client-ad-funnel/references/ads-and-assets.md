@@ -44,4 +44,4 @@ How the schedule and results get into Ayvo's marketing dashboard is not built or
 
 ## Lessons
 
-- (none yet)
+- 2026-12 (practice build): LinkedIn tracking needs a conversion ID as well as the Insight tag ID. Ask for both.

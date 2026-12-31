@@ -27,6 +27,16 @@ Dropdowns, not free text - they're faster on a phone and give clean data. For so
 
 Submitting step 1 already saves the person: contact + lead (source `demo_booking`) and a prospect at stage `demo`. That is deliberate - someone who abandons at the picker is still a lead worth a follow-up.
 
+## Consumer clients (homeowners, not business buyers)
+
+The example was written for business owners. For a client selling to homeowners:
+
+- Fields: name, email, mobile, home address or ZIP, plus two qualifiers that fit the trade (for solar: "Do you own the home?" and average monthly electric bill). Drop "company".
+- Say "free assessment", "consultation" or "estimate", not "demo".
+- Skip LinkedIn. Use Meta and Instagram, with location targeting around the service area.
+- The comparison table becomes "going it alone" or "typical installer" against the client.
+- Show the license number and service area in the footer.
+
 ## Step 2: the picker
 
 - Time zone selector, a list of days, then times for the chosen day.
@@ -53,6 +63,8 @@ The Ayvo page is hard-wired to one org, one brand and one route. A second client
 Atlas stores one static link per org in booking settings; it does not create a meeting per appointment. A permanent Google Meet link works: meet.google.com, New meeting, "Create a meeting for later". Unique links per booking would need a Google Calendar connection - a separate build.
 
 ## Lessons
+
+- 2026-12 (practice build, pretend homeowner solar client): the example's business-buyer fields and "demo" wording didn't fit; the consumer section above came from that run.
 
 - 2026-12: A returning prospect (same email) updates their existing prospect record and keeps its original source, so they don't show as coming from ads. Decide per client whether that matters.
 - 2026-12: Lovable's own acceptance run can pass while the published site is still the old version. Check the Deployments counter and then load the live URL.

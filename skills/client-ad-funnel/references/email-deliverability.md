@@ -8,7 +8,8 @@ Layout: brand header; "Demo confirmed" label; "You're booked, {first name}."; a 
 
 Build rules, because email apps are not browsers:
 
-- Tables and inline styles only. No external CSS, web fonts or images - they get stripped or blocked.
+- Tables and inline styles only. No external CSS or web fonts - they get stripped.
+- One image is allowed: the client's logo, as a hosted PNG with a fixed width and the brand name as alt text, so the email still reads correctly when images are blocked. No other images.
 - Give every button a solid `bgcolor` as well as any gradient; Outlook ignores gradients.
 - Always write the meeting link out as text under the button, for apps that block buttons.
 - Send a plain-text version too, one item per line.
