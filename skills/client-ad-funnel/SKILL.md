@@ -26,12 +26,22 @@ Ask Charlie for anything missing. Don't invent it - a made-up guarantee or featu
 | Offer and guarantee, in the client's words | Headline; never write a guarantee they didn't state |
 | Audience (who the ads target) | Eyebrow, pain list, ad targeting |
 | Features/services they actually deliver | Feature cards; list only stated ones |
-| Logo, brand colors | Page, email, share image |
+| **Company logo file** (ask for this first) and brand colors | The branded confirmation email, page and share image can't be built without it, and it has to be set on the client's Atlas or Ayvo workspace before any email goes out |
 | Booking host, hours, time zone, meeting link | The picker needs real availability |
 | Sender address and reply inbox on the client's domain | Deliverability; see `references/email-deliverability.md` |
 | Meta Pixel ID, LinkedIn Insight tag ID | Without them the ad platforms can't count bookings |
 | Existing website, or should one be built | See `references/website-and-lead-forms.md` |
 | Physical address, support email and phone | Required in the privacy policy and SMS disclosures |
+
+## Start every setup by asking for the logo
+
+Before anything else, ask Charlie to send the company's logo file (SVG or a large PNG, ideally on a transparent background) along with the rest of the inputs. Then:
+
+1. Check the file: it opens, it's the right company, and it's big enough to stay sharp at 300px wide. If it's small or blurry, say so and ask for a better one rather than upscaling.
+2. Find out whether the client's workspace already has a logo set. In Atlas this is part of the org's branding; verify where it is stored before naming it. If it's missing or different, setting it is step one of the build, and it goes through Charlie like any other Atlas change.
+3. Only then start the workstreams. A confirmation email that goes out with no logo, or the platform's logo, is the mistake this step exists to prevent.
+
+If Charlie says to proceed without a logo, build everything else and hold the email and share image until it arrives.
 
 ## Workstreams
 
